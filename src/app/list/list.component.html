@@ -1,0 +1,18 @@
+<h4 class="text-center">This is List Component</h4>
+<div *ngIf="fruits.length > 0; then fruitList; else noData"></div>
+<ng-template #fruitList>
+  <ul>
+    <li
+      *ngFor="let fruitName of fruits let i=index"
+      style="font-weight: 500; font-size: 15px"
+      class="mb-3"
+    >
+      {{ fruitName }}
+       <button class="btn btn-info mx-2" (click)="onEdit(i)">Edit</button>
+       <button class="btn btn-danger" (click)="onDelete(i)">Delete</button>
+    </li>
+  </ul>
+</ng-template>
+<ng-template #noData>
+  <h6 class="text-center">No Data available</h6>
+</ng-template>

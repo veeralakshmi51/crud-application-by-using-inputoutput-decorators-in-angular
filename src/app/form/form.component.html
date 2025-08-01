@@ -1,0 +1,38 @@
+<div class="justify-content-center w-50 mx-auto p-4 m-4">
+  <div class="border border-4 shadow bg-light m-4 p-4">
+    <h2 class="text-center m-2">This is Form Component</h2>
+    <form [formGroup]="fruitForm" (submit)="addCar()">
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          placeholder="Enter fruit name"
+          name="fruitName"
+          class="form-control"
+          formControlName="fruitname"
+        />
+        <!-- <span
+          *ngIf="
+            !fruitForm.get('fruitname')?.valid &&
+            (fruitForm.get('fruitname')?.touched ||
+              fruitForm.get('fruitname')?.dirty)
+          "
+          class="text-danger px-2"
+        >
+        Input value must give here...
+        </span> -->
+        <label class="text-secondary" style="font-weight: 700">Fruitname:</label>
+      </div>
+      <div class="d-grid justify-content-end">
+        <button
+          type="submit"
+          class="btn btn-success"
+          [disabled]="!fruitForm.valid"
+        >
+      {{editIndex==null?'update':'submit'}}
+        </button>
+      </div>
+    </form>
+  </div>
+  <br />
+  <app-list [fruitsInput]="fruits" class="card p-4" (delete)="onDelete($event)" (edit)="onEdit($event)"></app-list>
+</div>
